@@ -1,20 +1,3 @@
-body {
-    background-color: blueviolet;
-}
-
-.cabeçalho {
-   margin-bottom: 0px;
-   display: flex;
-   justify-content: space-around;
-   align-items: center;
-   border: 2px solid green;
-   background-image: url(wp9212011.jpg);
-   background-size: cover;
-   background-position: 50% 75%;
-
-}
-css
-
 /* Configurações gerais */
 * {
     margin: 0;
@@ -24,31 +7,42 @@ css
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #141414;
-    color: white;
+    background-color: #171323;
+    color: #ffffff;
 }
 
 /* Cabeçalho */
 .cabeçalho {
-    background-color: #202020;
-    padding: 25px;
+    background: linear-gradient(90deg, #4b174f, #9b3d80);
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 20px;
-    border-bottom: 3px solid #e50914;
+    justify-content: space-between;
+    padding: 20px 50px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
 }
 
-.cabeçalho-titúlo {
+.cabeçalho h1 {
     font-size: 32px;
-    color: #e50914;
-    text-transform: uppercase;
+    color: #ffffff;
 }
 
-.cabeçalho-logo {
-    width: 70px;
-    height: 70px;
+.cabeçalho img {
+    width: 75px;
+    height: 75px;
     object-fit: contain;
+    border-radius: 50%;
+}
+
+/* Título principal */
+main {
+    padding: 35px;
+}
+
+main > h1 {
+    text-align: center;
+    color: #f28ac5;
+    font-size: 35px;
+    margin-bottom: 35px;
 }
 
 /* Área dos filmes */
@@ -58,100 +52,113 @@ body {
     align-items: stretch;
     flex-wrap: wrap;
     gap: 30px;
-    padding: 40px 20px;
 }
 
 /* Cards dos filmes */
 .filme-1,
-.filme-2 {
-    background-color: #242424;
-    width: 350px;
+.filme-2,
+.filme-3 {
+    background-color: #292137;
+    width: 300px;
     padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
-    transition: transform 0.3s ease;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .filme-1:hover,
-.filme-2:hover {
-    transform: scale(1.05);
+.filme-2:hover,
+.filme-3:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(242, 138, 197, 0.25);
 }
 
-/* Títulos */
-.filme-1 h2,
-.filme-2 h2 {
-    color: #e50914;
-    text-align: center;
-    font-size: 25px;
+/* Títulos dos filmes */
+.filmes h2 {
+    color: #f28ac5;
+    font-size: 21px;
     margin-bottom: 15px;
-    text-transform: capitalize;
 }
 
-/* Imagens */
-.imagem {
+/* Imagens dos filmes */
+.imagem-filme1,
+.imagem-filme2,
+.imagem-filme3 {
     width: 100%;
-    height: 400px;
+    height: 350px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 10px;
     margin-bottom: 15px;
 }
 
-/* Descrição */
-.filme-1 p,
-.filme-2 p {
-    font-size: 15px;
+/* Sinopses */
+.sinopse1,
+.sinopse2,
+.sinopse3 {
+    color: #e0d9e8;
+    font-size: 14px;
     line-height: 1.6;
     text-align: justify;
-    color: #dddddd;
 }
 
 /* Rodapé */
 footer {
-    background-color: #202020;
-    text-align: center;
+    background-color: #100d19;
     padding: 25px;
-    border-top: 3px solid #e50914;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
 }
 
 footer p {
-    margin-bottom: 20px;
-    font-size: 16px;
-    color: white;
+    width: 100%;
+    text-align: center;
+    color: #f28ac5;
+    font-size: 14px;
 }
 
-/* Logos dos serviços */
+/* Logos dos streamings */
 .netflix,
-.hbomax,
-.globoplay {
-    width: 80px;
-    height: 50px;
+.hbo-max,
+.disney {
+    width: 65px;
+    height: 65px;
     object-fit: contain;
-    margin: 10px 20px;
-    transition: transform 0.3s ease;
+    border-radius: 10px;
+    transition: transform 0.3s;
 }
 
 .netflix:hover,
-.hbomax:hover,
-.globoplay:hover {
+.hbo-max:hover,
+.disney:hover {
     transform: scale(1.15);
 }
 
 /* Responsividade para celulares */
-@media (max-width: 600px) {
+@media (max-width: 600px) 
     .cabeçalho {
-        flex-direction: column;
+        padding: 15px 20px;
     }
 
-    .cabeçalho-titúlo {
+    .cabeçalho h1 {
         font-size: 24px;
     }
 
-    .filmes {
-        flex-direction: column;
-        align-items: center;
+    main {
+        padding: 20px;
     }
 
     .filme-1,
-    .filme-2 {
-        width: 90%;
+    .filme-2,
+    .filme-3 {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    footer {
+        gap: 20px;
     }
